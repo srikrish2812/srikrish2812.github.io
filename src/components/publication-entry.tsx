@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Publication } from "@/data/publication";
+import { Fragment } from "react";
+import { portfolioAuthorName, type Publication } from "@/data/publication";
 
 export function PublicationEntry({
   publication,
@@ -35,7 +36,18 @@ export function PublicationEntry({
           )}
         </div>
         <h3 className="font-serif text-md mb-3">{publication.title}</h3>
-        <p className="text-sm text-zinc-600 mb-4">{publication.authors}</p>
+        <p className="text-sm text-zinc-600 mb-4">
+          {publication.authors.map((author, index) => (
+            <Fragment key={author}>
+              {index > 0 && ", "}
+              {author === portfolioAuthorName ? (
+                <span className="underline underline-offset-2">{author}</span>
+              ) : (
+                author
+              )}
+            </Fragment>
+          ))}
+        </p>
         <div className="flex flex-row gap-6">
           {publication.paperUrl && (
             <a
